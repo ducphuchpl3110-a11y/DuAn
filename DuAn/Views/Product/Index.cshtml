@@ -1,52 +1,52 @@
-﻿@{
-    ViewData["Title"] = "Quản lý sản phẩm";
+﻿@model List<DuAn.Models.Product>
+@{
+    ViewData["Title"] = "Danh sách sản phẩm";
+    // Ép kiểu ViewBag để lấy danh sách Category
+    var categories = ViewBag.Categories as List<DuAn.Models.Category>;
 }
 
-<h2 class="fw-normal mb-4">Quản lý sản phẩm</h2>
+<div class="row mt-4">
+    <!-- Cột bên trái: Danh mục -->
+    <div class="col-md-3">
+        <h5 class="text-uppercase mb-3">Danh Mục</h5>
+        <ul class="list-group rounded-0">
+            <!-- Nút hiển thị tất cả -->
+            <li class="list-group-item">
+                <a asp-route="product_index" class="text-dark text-decoration-none d-block">Tất cả sản phẩm</a>
+            </li>
 
-<table class="table align-middle">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Price</th>
-            <th>Created At</th>
-            <th>Image</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>1</td>
-            <td>Product 1</td>
-            <td>500,000 đ</td>
-            <td>25-12-2020</td>
-            <td><img src="~/images/bag.jpg" width="60" alt="Product 1" /></td>
-            <td><a href="#" class="btn btn-success btn-sm px-3">View</a></td>
-        </tr>
-        <tr>
-            <td>2</td>
-            <td>Product 2</td>
-            <td>700,000 đ</td>
-            <td>25-12-2020</td>
-            <td><img src="~/images/bag.jpg" width="60" alt="Product 2" /></td>
-            <td><a href="#" class="btn btn-success btn-sm px-3">View</a></td>
-        </tr>
-        <tr>
-            <td>3</td>
-            <td>Product 3</td>
-            <td>550,000 đ</td>
-            <td>25-12-2020</td>
-            <td><img src="~/images/bag.jpg" width="60" alt="Product 3" /></td>
-            <td><a href="#" class="btn btn-success btn-sm px-3">View</a></td>
-        </tr>
-        <tr>
-            <td>4</td>
-            <td>Product 4</td>
-            <td>550,000 đ</td>
-            <td>25-12-2020</td>
-            <td><img src="~/images/bag.jpg" width="60" alt="Product 4" /></td>
-            <td><a href="#" class="btn btn-success btn-sm px-3">View</a></td>
-        </tr>
-    </tbody>
-</table>
+            <!-- Vòng lặp hiển thị từng danh mục -->
+            @foreach (var cat in categories)
+            {
+                <li class="list-group-item">
+                    <a asp-route="product_index" asp-route-categoryId="@cat.Id" class="text-dark text-decoration-none d-block">@cat.Name</a>
+                </li>
+            }
+        </ul>
+    </div>
+
+    <!-- Cột bên phải: Danh sách sản phẩm -->
+    <div class="col-md-9">
+        <h4 class="mb-3">Danh sách sản phẩm</h4>
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-light shadow-sm">
+                        <!-- Lưu ý: Thay thẻ src ảnh của bạn vào đây nếu có ảnh thật -->
+                        <img src="@item.Image" class="card-img-top p-2" alt="@item.Name" style="height: 250px; object-fit: contain;">
+                        <div class="card-body text-center">
+                            <h6 class="card-title">@item.Name</h6>
+                            <p class="card-text mb-2">
+                                <del class="text-muted small">Giá: @item.Price</del>
+                                Giá: @item.SalePrice
+                            </p>
+                            <!-- Truyền Id sang trang chi tiết -->
+                            <a asp-route="product_details" asp-route-id="@item.Id" class="btn btn-success btn-sm w-75">Chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

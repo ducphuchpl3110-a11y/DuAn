@@ -1,0 +1,32 @@
+﻿@model DuAn.Models.Product
+@{
+    ViewData["Title"] = "Chi tiết sản phẩm";
+}
+
+<h3 class="mt-4 mb-4">Chi tiết sản phẩm</h3>
+
+<div class="row">
+    <!-- Ảnh sản phẩm -->
+    <div class="col-md-5">
+        <img src="@Model.Image" class="img-fluid border" alt="@Model.Name" />
+    </div>
+
+    <!-- Thông tin chi tiết -->
+    <div class="col-md-7">
+        <h4>Sản phẩm: @Model.Name</h4>
+        <p class="mt-3">
+            <del class="text-muted">Giá gốc: @Model.Price</del>
+            <span class="ms-3">Giá mới: @Model.SalePrice</span>
+        </p>
+
+        <h5 class="mt-4">Mô Tả:</h5>
+        <p>@Model.Description</p>
+
+        <h5 class="mt-4">Trạng thái: @(Model.Status ? "Còn hàng" : "Hết hàng")</h5>
+
+        <h5 class="mt-4">Ngày đăng: @Model.CreatedAt.ToString("dd/MM/yyyy hh:mm:ss tt")</h5>
+
+        <!-- Nút quay lại danh sách -->
+        <a asp-route="product_index" class="btn btn-danger mt-4">Về danh sách</a>
+    </div>
+</div>

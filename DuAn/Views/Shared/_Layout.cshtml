@@ -25,7 +25,12 @@
                             <a class="nav-link text-white-50" href="#">Liên hệ</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-white-50" asp-controller="Product" asp-action="Index">Sản phẩm</a>
+                           @* <a class="nav-link text-white-50" asp-controller="Product" asp-action="Index">Sản phẩm</a>*@
+                            <a class="nav-link text-white-50" asp-route="product_index">Sản phẩm</a>
+                        </li>
+                        <!-- Thêm nút Account ở đây -->
+                        <li class="nav-item">
+                            <a class="nav-link text-white-50" asp-controller="Account" asp-action="Index">Account</a>
                         </li>
                     </ul>
                 </div>
